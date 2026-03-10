@@ -1,0 +1,23 @@
+{
+  "name": "AVIGEN - Prestige Avian AI",
+  "short_name": "AVIGEN",
+  "description": "AI-Powered Avian Genetics Assistant for Elite Breeders",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "https://picsum.photos/seed/avigen/192/192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://picsum.photos/seed/avigen/512/512",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

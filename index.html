@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#10b981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/manifest.json">
+    <title>AVIGEN - Prestige Avian AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              accent: 'var(--p-accent)',
+              'accent-glow': 'var(--p-accent-glow)',
+              'p-bg': 'var(--p-bg)',
+              'p-text': 'var(--p-text-main)',
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --p-bg: #fdfdfd;
+            --p-text-main: #0f172a;
+            --p-border: rgba(0, 0, 0, 0.05);
+            --p-accent: #10b981;
+            --p-accent-glow: rgba(16, 185, 129, 0.4);
+        }
+
+        body.theme-emerald_elite {
+            --p-accent: #10b981;
+            --p-accent-glow: rgba(16, 185, 129, 0.4);
+        }
+
+        body.theme-imperial_ruby {
+            --p-accent: #e11d48;
+            --p-accent-glow: rgba(225, 29, 72, 0.4);
+        }
+
+        body.theme-majestic_midnight {
+            --p-accent: #f59e0b;
+            --p-accent-glow: rgba(245, 158, 11, 0.4);
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--p-bg);
+            color: var(--p-text-main);
+            overflow-x: hidden;
+            margin: 0; padding: 0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* STATIC PRESTIGE TEXT WITH AURA EFFECT */
+        .static-prestige-text {
+            color: #0f172a;
+            position: relative;
+            display: inline-block;
+            /* Efek bayangan statis di sekitar huruf */
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 
+                         0 0 40px var(--p-accent-glow);
+        }
+        
+        /* Pulse Aura behind the text */
+        .text-aura-bg {
+            position: absolute;
+            inset: -20px;
+            background: radial-gradient(circle, var(--p-accent-glow) 0%, transparent 70%);
+            opacity: 0.4;
+            filter: blur(20px);
+            z-index: -1;
+            animation: pulseAura 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseAura {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+
+        /* SOLID RUNNING LINE (Non-Gradient/Solid Segment) */
+        @property --beam-angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        .quantum-border-beam {
+            position: absolute;
+            inset: -1.5px;
+            pointer-events: none;
+            border-radius: inherit;
+            padding: 4px; /* Ketebalan garis padat */
+            background: conic-gradient(
+                from var(--beam-angle),
+                var(--p-accent) 0deg 90deg,   /* Garis solid statis sepanjang 90 derajat */
+                transparent 90.1deg 360deg   /* Sisanya transparan total (hard stop) */
+            );
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.7;
+            animation: spinBeam 3s linear infinite;
+            filter: drop-shadow(0 0 5px var(--p-accent));
+        }
+
+        .group:hover .quantum-border-beam {
+            opacity: 1;
+            animation: spinBeam 1.5s linear infinite;
+            filter: drop-shadow(0 0 12px var(--p-accent));
+        }
+
+        @keyframes spinBeam {
+            from { --beam-angle: 0deg; }
+            to { --beam-angle: 360deg; }
+        }
+
+        .stencil-number {
+            position: absolute;
+            right: -10px;
+            bottom: -30px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--p-accent);
+            opacity: 0.05;
+            font-style: italic;
+            pointer-events: none;
+            z-index: 0;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--p-border);
+            position: relative;
+        }
+
+        #initial-loader {
+            position: fixed; inset: 0; background: #fff;
+            display: flex; align-items: center; justify-content: center; z-index: 9999;
+        }
+        
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+        "react": "https://esm.sh/react@^19.2.4",
+        "react/": "https://esm.sh/react@^19.2.4/",
+        "react-dom": "https://esm.sh/react-dom@^19.2.4",
+        "react-dom/client": "https://esm.sh/react-dom@^19.2.4/client",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+      }
+    }
+    </script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="theme-emerald_elite">
+    <div id="initial-loader">
+        <div style="width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid var(--p-accent); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

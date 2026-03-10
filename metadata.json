@@ -1,0 +1,7 @@
+{
+  "name": "Remix: AVIGEN - AI Avian Genetics Assistant",
+  "description": "The ultimate high-performance breeding and genetic tracking platform for elite avian breeders. Powered by Gemini AI for advanced documentation.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
